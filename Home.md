@@ -1,0 +1,16 @@
+1. [Usage overview](#Usage-overview)
+1. [Data classes](#Data-classes)
+1. Advertising data parsing
+1. Central features
+1. Peripheral features
+1. Service / Profile specific features
+
+# Usage overview
+This is a library of Data class for Android based on [JavaBLEUtil](https://github.com/im97mori-github/JavaBLEUtil) and various utility classes to simplify the use of Central and Peripheral functions on Android.
+
+# Data classes
+It implements a [Parcelable](https://developer.android.com/reference/android/os/Parcelable) interface to the data class for Advertising / Descriptor / Characteristic implemented in [JavaBLEUtil](https://github.com/im97mori-github/JavaBLEUtil), which is useful for storing data using [Bundle](https://developer.android.com/reference/android/os/Bundle).
+These classes are suffixed with Android.
+
+ex)
+**DeviceName** class(JavaBLEUtil) with Parcelable interface is **DeviceNameAndroid** on AndroidBLEUtil
