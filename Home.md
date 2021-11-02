@@ -1,6 +1,8 @@
 1. [Usage overview](#Usage-overview)
 1. [Data classes](#Data-classes)
-1. Advertising data parsing
+1. [Advertising data processing](#Advertising-data-processing)
+    1. [Filter features](#Filter-features-advertising)
+    1. [Parsing advertising data](#Parsing-advertising-data)
 1. Central features
 1. Peripheral features
 1. Service / Profile specific features
@@ -14,3 +16,9 @@ These classes are suffixed with Android.
 
 ex)
 **DeviceName** class(JavaBLEUtil) with Parcelable interface is **DeviceNameAndroid** on AndroidBLEUtil
+
+# Advertising data processing
+
+## <a name="Filter-features-advertising"/>Filter features
+
+## Parsing advertising data
