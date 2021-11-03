@@ -5,7 +5,7 @@
     1. [Filter features](#Filter-features-advertising)
 1. [Central features](#Central-features)
 1. [Peripheral features](#Peripheral-features)
-1. Service / Profile specific features
+1. [Service / Profile specific features](#Service-Profile-specific-features)
 
 # Usage overview
 This is a library of Data class for Android based on [JavaBLEUtil](https://github.com/im97mori-github/JavaBLEUtil) and various utility classes to simplify the use of Central and Peripheral functions on Android.
@@ -44,3 +44,14 @@ Peripheral function ([BLEServerConnection](https://github.com/im97mori-github/An
 Most of the purpose of using BLE function in Android would be Central function. For example, you can connect to a scale to get the measurement results. However, it is often difficult to get the desired data at the desired timing from Peripheral.
 
 By using BLEServerConnection, it is possible to return specific data or specific error at specific timing.
+
+# <a name="Service-Profile-specific-features" />Service / Profile specific features
+AndroidBLEUtil comes with pre-defined classes for several Services and Profiles.
+
+For example, in the case of Blood Pressure Profile, there is a [BloodPressureProfile](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/profile/blp/central/src/main/java/org/im97mori/ble/profile/blp/central/BloodPressureProfile.java) class for Central and a [BroadPressureProfileMockCallback](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/profile/blp/peripheral/src/main/java/org/im97mori/ble/profile/blp/peripheral/BloodPressureProfileMockCallback.java) for Peripheral.
+
+These classes provide access and callbacks to the device search function, various characteristics, etc., based on the Blood Pressure Profile specification, allowing you to obtain the necessary information from the target device in a simple procedure.
+
+If a peripheral device that supports the Blood Pressure Profile is not available, the Android device can be set as a simple Blood Pressure Profile compatible device by using the [BroadPressureProfileMockCallback](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/profile/blp/peripheral/src/main/java/org/im97mori/ble/profile/blp/peripheral/BloodPressureProfileMockCallback.java).
+
+Please refer to the sample programs such as [BlpCentralSampleActivity](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/sample-lolipop/src/main/java/org/im97mori/ble/sample/lolipop/blp/BlpCentralSampleActivity.java) and [BlpPeripheralSampleActivity](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/sample-lolipop/src/main/java/org/im97mori/ble/sample/lolipop/blp/BlpPeripheralSampleActivity.java) for the respective functions.
