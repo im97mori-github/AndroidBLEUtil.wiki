@@ -20,7 +20,7 @@ ex)
 # Advertising data processing
 
 ## Parsing advertising data
-AdvertisingDataParser parses Advertising data in the form of a byte array and converts it into a data class instance.
+[AdvertisingDataParser](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/advertising/src/main/java/org/im97mori/ble/advertising/AdvertisingDataParser.java) parses Advertising data in the form of a byte array and converts it into a data class instance.
 
 The AdvertisingDataParser instance is created by the Builder class, which is responsible for setting the type of data to be included in the parsing result (AdvertisingDataParseResult).
 
