@@ -1,8 +1,8 @@
 1. [Usage overview](#Usage-overview)
 1. [Data classes](#Data-classes)
 1. [Advertising data processing](#Advertising-data-processing)
-    1. [Filter features](#Filter-features-advertising)
     1. [Parsing advertising data](#Parsing-advertising-data)
+    1. [Filter features](#Filter-features-advertising)
 1. Central features
 1. Peripheral features
 1. Service / Profile specific features
@@ -19,9 +19,12 @@ ex)
 
 # Advertising data processing
 
+## Parsing advertising data
+AdvertisingDataParser parses Advertising data in the form of a byte array and converts it into a data class instance.
+
+The AdvertisingDataParser instance is created by the Builder class, which is responsible for setting the type of data to be included in the parsing result (AdvertisingDataParseResult).
+
 ## <a name="Filter-features-advertising"/>Filter features
 Software filters available in the BluetoothAdapter.startLeScan() and BluetoothLeScanner.startScan() methods can be used.
 
 It is possible to set them to be called back only when the contents of a specific data type in Advertising data or a combination of them match.
-
-## Parsing advertising data
