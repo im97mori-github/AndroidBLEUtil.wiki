@@ -3,7 +3,7 @@
 1. [Advertising data processing](#Advertising-data-processing)
     1. [Parsing advertising data](#Parsing-advertising-data)
     1. [Filter features](#Filter-features-advertising)
-1. Central features
+1. [Central features](#Central-features)
 1. Peripheral features
 1. Service / Profile specific features
 
@@ -28,3 +28,10 @@ The AdvertisingDataParser instance is created by the Builder class, which is res
 [Software filters](https://github.com/im97mori-github/AndroidBLEUtil/tree/master/advertising/src/main/java/org/im97mori/ble/advertising/filter) available in the BluetoothAdapter.startLeScan() and BluetoothLeScanner.startScan() methods can be used.
 
 It is possible to set them to be called back only when the contents of a specific data type in Advertising data or a combination of them match.
+
+# Central features
+The Central function (BLEConnection) of AndroidBLEUtil performs queuing processing using Handler for various method calls of the BluetoothGatt class and Notification/Indication notifications.
+
+The queuing process prevents multiple processes from being issued to the same Peripheral at the same time.
+
+The result of BLEConnection processing is asynchronous processing that is called back from the Handler thread; synchronous processing can be performed by using BLESyncConnection.
