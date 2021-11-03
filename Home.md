@@ -4,7 +4,7 @@
     1. [Parsing advertising data](#Parsing-advertising-data)
     1. [Filter features](#Filter-features-advertising)
 1. [Central features](#Central-features)
-1. Peripheral features
+1. [Peripheral features](#Peripheral-features)
 1. Service / Profile specific features
 
 # Usage overview
@@ -35,3 +35,12 @@ The Central function ([BLEConnection](https://github.com/im97mori-github/Android
 The queuing process prevents multiple processes from being issued to the same Peripheral at the same time.
 
 The result of [BLEConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLEConnection.java) processing is asynchronous processing that is called back from the Handler thread; synchronous processing can be performed by using [BLESyncConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLESyncConnection.java).
+
+# Peripheral features
+Peripheral function ([BLEServerConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-peripheral/src/main/java/org/im97mori/ble/BLEServerConnection.java)) is a utility class that makes it easy to use [BluetoothGattServer](https://developer.android.com/reference/android/bluetooth/BluetoothGattServer?hl=en) and [BluetoothLeAdvertiser](https://developer.android.com/reference/android/bluetooth/le/BluetoothLeAdvertiser?hl=en).
+
+[BLEServerConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-peripheral/src/main/java/org/im97mori/ble/BLEServerConnection.java) is intended to be used in testing to make sure that the Central function works correctly.
+
+Most of the purpose of using BLE function in Android would be Central function. For example, you can connect to a scale to get the measurement results. However, it is often difficult to get the desired data at the desired timing from Peripheral.
+
+By using BLEServerConnection, it is possible to return specific data or specific error at specific timing.
