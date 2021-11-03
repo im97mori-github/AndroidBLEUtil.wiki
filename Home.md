@@ -25,6 +25,6 @@ ex)
 The AdvertisingDataParser instance is created by the Builder class, which is responsible for setting the type of data to be included in the parsing result (AdvertisingDataParseResult).
 
 ## <a name="Filter-features-advertising"/>Filter features
-Software filters available in the BluetoothAdapter.startLeScan() and BluetoothLeScanner.startScan() methods can be used.
+[Software filters](https://github.com/im97mori-github/AndroidBLEUtil/tree/master/advertising/src/main/java/org/im97mori/ble/advertising/filter) available in the BluetoothAdapter.startLeScan() and BluetoothLeScanner.startScan() methods can be used.
 
 It is possible to set them to be called back only when the contents of a specific data type in Advertising data or a combination of them match.
