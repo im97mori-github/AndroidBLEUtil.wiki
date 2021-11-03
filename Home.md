@@ -20,5 +20,8 @@ ex)
 # Advertising data processing
 
 ## <a name="Filter-features-advertising"/>Filter features
+Software filters available in the BluetoothAdapter.startLeScan() and BluetoothLeScanner.startScan() methods can be used.
+
+It is possible to set them to be called back only when the contents of a specific data type in Advertising data or a combination of them match.
 
 ## Parsing advertising data
