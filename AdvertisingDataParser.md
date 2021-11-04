@@ -70,3 +70,15 @@ The Complete Local Name appears only once in the Advertising data, but the Manuf
     List<ManufacturerSpecificDataAndroid> manufacturerSpecificDataAndroidList = parseResult.getManufacturerSpecificDataList();
 
 If the same data type exists multiple times in the Advertising data, the data that can be retrieved by the normal get method will be the most backward one in the Advertising data.
+
+AdvertisingDataParser can also parse only certain data types in Advertising data.
+Let's create an AdvertisingDataParser that only parses the Complete Local Name.
+
+    AdvertisingDataParser parser = new AdvertisingDataParser.Builder(false)
+            .include(DataType.COMPLETE_LOCAL_NAME_DATA_TYPE)
+            .build();
+
+If false is specified in the Builder constructor, all data types will be excluded from parsing (if true, all data types will be included).
+By specifying the Complete Local Name data type in the include() method to the Builder instance created above, an AdvertisingDataParser instance will be created in which only the Complete Local Name will be parsed.
+
+If you want to exclude individual data types that have already been parsed, use the exclude() method.
