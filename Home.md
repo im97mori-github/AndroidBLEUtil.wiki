@@ -31,6 +31,8 @@ The AdvertisingDataParser instance is created by the Builder class, which is res
 
 It is possible to set them to be called back only when the contents of a specific data type in Advertising data or a combination of them match.
 
+[How to use Filtering](https://github.com/im97mori-github/AndroidBLEUtil/wiki/FilteredScanCallback)
+
 # Central features
 The Central function ([BLEConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLEConnection.java)) of AndroidBLEUtil performs queuing processing using Handler for various method calls of the [BluetoothGatt](https://developer.android.com/reference/android/bluetooth/BluetoothGatt?hl=en) class and Notification/Indication notifications.
 
