@@ -56,6 +56,6 @@ For example, in the case of Blood Pressure Profile, there is a [BloodPressurePro
 
 These classes provide access and callbacks to the device search function, various characteristics, etc., based on the Blood Pressure Profile specification, allowing you to obtain the necessary information from the target device in a simple procedure.
 
-If a peripheral device that supports the Blood Pressure Profile is not available, the Android device can be set as a simple Blood Pressure Profile compatible device by using the [BroadPressureProfileMockCallback](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/profile/blp/peripheral/src/main/java/org/im97mori/ble/profile/blp/peripheral/BloodPressureProfileMockCallback.java).
+If a peripheral device that supports the Blood Pressure Profile is not available, the Android device can be set as a simple Blood Pressure Profile compatible device by using the [BloodPressureProfileMockCallback](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/profile/blp/peripheral/src/main/java/org/im97mori/ble/profile/blp/peripheral/BloodPressureProfileMockCallback.java).
 
 Please refer to the sample programs such as [BlpCentralSampleActivity](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/sample-lolipop/src/main/java/org/im97mori/ble/sample/lolipop/blp/BlpCentralSampleActivity.java) and [BlpPeripheralSampleActivity](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/sample-lolipop/src/main/java/org/im97mori/ble/sample/lolipop/blp/BlpPeripheralSampleActivity.java) for the respective functions.
