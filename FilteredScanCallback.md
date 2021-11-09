@@ -1,4 +1,4 @@
-FilteredScanCallback is a ScanCallback implementation with a software filter.
+FilteredScanCallback(for API Level 21. FilteredLeScanCallback for API Level 18) is a ScanCallback implementation with a software filter.
 The ScanCallback.onScanResult() callback will be called only if the specified data exists in the Advertising data retrieved by the ScanRecord.getBytes() method.
 
 Let's actually set up the filter.
@@ -85,8 +85,8 @@ The above configuration fires a callback when the two filters are satisfied. Now
 
 For example, you may want to trigger a callback when either the Shortened Local Name or the Complete Local Name matches.
 
-
 In this case, you can use OrFilter.
+
     BluetoothAdapter.getDefaultAdapter().getBluetoothLeScanner().startScan(new FilteredScanCallback.Builder(filteredScanCallbackInterface, scanCallback)
             .addFilters(new OrFilter<>(
                     new ShortenedLocalNameFilter(new ShortenedLocalName(new byte[]{
@@ -119,3 +119,45 @@ In this case, you can use OrFilter.
                     }, 0, 11))
             ))
             .build());
+
+The filter provided here will determine if the data is an exact match or not. However, there are times when you want to determine if the data is a specific pattern, not an exact match. For example, you may want to determine only the Company Identifier Code of Manufacturer Specific Data.
+
+In such a case, you can create your own filter class to satisfy your requirement. To create an original filter, create a class that implements the AdvertisingDataFilter interface.
+
+Let's create a filter class that judges only the Company Identifier Code of Manufacturer Specific Data.
+
+    public class OriginalFilter implements AdvertisingDataFilter<AdvertisingDataParser.AdvertisingDataParseResult> {
+    
+        private final int mCompanyIdentifierCode;
+    
+        public OriginalFilter(int companyIdentifierCode) {
+            mCompanyIdentifierCode = companyIdentifierCode;
+        }
+    
+        /**
+         * {@inheritDoc}
+         */
+        @Override
+        public boolean isMatched(@NonNull AdvertisingDataParser.AdvertisingDataParseResult advertisingDataParseResult) {
+            boolean result = false;
+            List<? extends ManufacturerSpecificData> actual = advertisingDataParseResult.getManufacturerSpecificDataList();
+            if (!actual.isEmpty()) {
+                for (ManufacturerSpecificData manufacturerSpecificData : actual) {
+                    if (mCompanyIdentifierCode == manufacturerSpecificData.getCompanyIdentifier()) {
+                        result = true;
+                        break;
+                    }
+                }
+            }
+            return result;
+        }
+    }
+
+Let's try to use the filter class we created.
+
+    int companyIdentifierCode = 6; // microsoft
+    BluetoothAdapter.getDefaultAdapter().getBluetoothLeScanner().startScan(new FilteredScanCallback.Builder(filteredScanCallbackInterface, scanCallback)
+            .addFilters(new OriginalFilter(companyIdentifierCode))
+            .build());
+
+Now only Advertising data, which includes Microsoft's Manufacturer Specific Data, will call the ScanCallback.onScanResult() callback.
