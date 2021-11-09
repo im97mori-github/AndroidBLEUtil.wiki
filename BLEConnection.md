@@ -10,7 +10,7 @@ First, we create a BLEConnection instance.
     BLEConnection bleConnection = new BLEConnection(this, target, null);
 
 The Context instance to be passed to the constructor can be any object. The Context instance passed to the constructor can be any one, since the result of Context.getApplicationContext() is always used internally.
-As you can see from the use of Context.getApplicationContext(), the BLEConnection is used application wide. As you can see from the use of Context.getApplicationContext(), the BLEConnection is used application wide, which means that only one BLEConnection instance should be created for each BLE device connection.
+As you can see from the use of Context.getApplicationContext(), the BLEConnection is used application wide, which means that only one BLEConnection instance should be created for each BLE device connection.
 
 If you want to treat a BLEConnection as a singleton, the BLEConnectionHolder is useful.
 
