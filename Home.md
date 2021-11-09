@@ -42,6 +42,8 @@ The queuing process prevents multiple processes from being issued to the same Pe
 
 The result of [BLEConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLEConnection.java) processing is asynchronous processing that is called back from the Handler thread; synchronous processing can be performed by using [BLESyncConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLESyncConnection.java).
 
+[How to use BLESyncConnection](https://github.com/im97mori-github/AndroidBLEUtil/wiki/BLESyncConnection)
+
 # Peripheral features
 Peripheral function ([BLEServerConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-peripheral/src/main/java/org/im97mori/ble/BLEServerConnection.java)) is a utility class that makes it easy to use [BluetoothGattServer](https://developer.android.com/reference/android/bluetooth/BluetoothGattServer?hl=en) and [BluetoothLeAdvertiser](https://developer.android.com/reference/android/bluetooth/le/BluetoothLeAdvertiser?hl=en).
 
