@@ -1,3 +1,6 @@
+1. [How to use BLEConnection](#How-to-use-BLEConnection)
+
+# How to use BLEConnection
 Let's take a look at the general flow of BLE communication using BLEConnection.
 
 First, we create a BLEConnection instance.
@@ -99,3 +102,18 @@ Let's create a process to get the Manufacturer Name String from Device Informati
     if (!bleConnection.isConnected()) {
         bleConnection.connect(ConnectTask.TIMEOUT_MILLIS);
     }
+
+Now you can read the Manufacturer Name String. Finally, let's perform the process to terminate the BLE communication.
+
+There are two patterns for terminating the process. One is to disconnect the communication so that the result of BLEConnection.isConnected() becomes false, and the other is to call back the BLECallback instance that is being used for its own processing while maintaining the communication status for other processing in the application. The other is to remove the BLECallback instance from the callback list.
+
+Let's take a look at the pattern for disconnecting communication.
+
+    bleConnection.quit();
+
+This will initiate the disconnect process.
+If you want to terminate receiving callbacks while maintaining the communication state for other processing, use BLEConnection.detach().
+
+    bleConnection.detach(bleCallback);
+
+By detaching, you can keep the state of the BLEConnection and remove it from the callback.
