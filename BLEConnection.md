@@ -44,3 +44,58 @@ Let's add a setting to receive callbacks for the results of these processes.
 
 The BLECallback interface defines callback methods that receive the results of BLEConnection processing. The callbacks for the connection process are onBLEConnected, onBLEConnectFailed, and onBLEConnectTimeout. when onBLEConnected is called back, the connection is successful.
 
+If it is a BLEConnection instance retrieved from the BLEConnectionHolder, it may already be connected. To check the connection status, use BLEConnection.isConnected().
+
+    if (!bleConnection.isConnected()) {
+        bleConnection.connect(ConnectTask.TIMEOUT_MILLIS);
+    }
+
+After the connection is complete, let's actually communicate (At the time BLECallback.onBLEConnected() is called back, BluetoothGatt.discoverServices() has already completed as well). To read the characteristic, use the BLEConnection.createReadCharacteristicTask() method.
+
+    bleConnection.createReadCharacteristicTask(UUID.fromString("Service UUID")
+            , UUID.fromString("Characteristic UUID")
+            , ReadCharacteristicTask.TIMEOUT_MILLIS);
+
+If the Characteristic is read successfully, BLECallback.onCharacteristicReadSuccess() will be called back.
+
+    BLECallback bleCallback = new BLECallback() {
+
+        @Override
+        public void onCharacteristicReadSuccess(@NonNull Integer taskId, @NonNull BluetoothDevice bluetoothDevice, @NonNull UUID serviceUUID, @NonNull Integer serviceInstanceId, @NonNull UUID characteristicUUID, @NonNull Integer characteristicInstanceId, @NonNull byte[] values, @Nullable Bundle argument) {
+
+        }
+
+        ...
+
+    };
+
+Let's create a process to get the Manufacturer Name String from Device Information Service.
+
+    BluetoothDevice target = BluetoothAdapter.getDefaultAdapter().getRemoteDevice("your device");
+    final BLEConnection bleConnection = BLEConnectionHolder.getInstance(target); // retrieve instance
+
+    BLECallback bleCallback = new BLECallback() {
+
+        @Override
+        public void onBLEConnected(@NonNull Integer taskId, @NonNull BluetoothDevice bluetoothDevice, @Nullable Bundle argument) {
+            bleConnection.createReadCharacteristicTask(ServiceUUID.DEVICE_INFORMATION_SERVICE
+                    , CharacteristicUUID.MANUFACTURER_NAME_STRING_CHARACTERISTIC
+                    , ReadCharacteristicTask.TIMEOUT_MILLIS);            
+        }
+
+        @Override
+        public void onCharacteristicReadSuccess(@NonNull Integer taskId, @NonNull BluetoothDevice bluetoothDevice, @NonNull UUID serviceUUID, @NonNull Integer serviceInstanceId, @NonNull UUID characteristicUUID, @NonNull Integer characteristicInstanceId, @NonNull byte[] values, @Nullable Bundle argument) {
+            if (ServiceUUID.DEVICE_INFORMATION_SERVICE.equals(serviceUUID)
+                && CharacteristicUUID.MANUFACTURER_NAME_STRING_CHARACTERISTIC.equals(characteristicUUID)) {
+                ManufacturerNameStringAndroid manufacturerNameStringAndroid = ManufacturerNameStringAndroid.CREATOR.createFromByteArray(values);
+                System.out.println(manufacturerNameStringAndroid.getManufacturerName());
+            }
+        }
+
+        ...
+
+    };
+    bleConnection.attach(bleCallback);
+    if (!bleConnection.isConnected()) {
+        bleConnection.connect(ConnectTask.TIMEOUT_MILLIS);
+    }
