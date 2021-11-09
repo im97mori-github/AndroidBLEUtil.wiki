@@ -38,6 +38,8 @@ The Central function ([BLEConnection](https://github.com/im97mori-github/Android
 
 The queuing process prevents multiple processes from being issued to the same Peripheral at the same time.
 
+[How to use BLEConnection](https://github.com/im97mori-github/AndroidBLEUtil/wiki/BLEConnection)
+
 The result of [BLEConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLEConnection.java) processing is asynchronous processing that is called back from the Handler thread; synchronous processing can be performed by using [BLESyncConnection](https://github.com/im97mori-github/AndroidBLEUtil/blob/master/library-central/src/main/java/org/im97mori/ble/BLESyncConnection.java).
 
 # Peripheral features
