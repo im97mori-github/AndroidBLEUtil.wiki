@@ -1,4 +1,5 @@
 1. [How to use BLEConnection](#How-to-use-BLEConnection)
+1. [Cancel the process](#Cancel-the-process)
 
 # How to use BLEConnection
 Let's take a look at the general flow of BLE communication using BLEConnection.
@@ -117,3 +118,15 @@ If you want to terminate receiving callbacks while maintaining the communication
     bleConnection.detach(bleCallback);
 
 By detaching, you can keep the state of the BLEConnection and remove it from the callback.
+
+# Cancel the process
+The BLEConnection process is queued in the form of a Task. To cancel an unprocessed task, use the bleConnection.cancelTask() method.
+
+    Integer taskId = bleConnection.createReadCharacteristicTask(ServiceUUID.DEVICE_INFORMATION_SERVICE
+            , CharacteristicUUID.MANUFACTURER_NAME_STRING_CHARACTERISTIC
+            , ReadCharacteristicTask.TIMEOUT_MILLIS);
+    bleConnection.cancelTask(taskId);
+
+The argument of the cancelTask method is the task ID of the target task. These are the return values of each method that is processed by BLEConnection.
+
+The return value of each process may be null. The return value of each process may be null if it is requested to do something that cannot be done. For example, if you request to read a Characteristic from an unconnected BLEConnection, it will return Null and no processing will be queued.
