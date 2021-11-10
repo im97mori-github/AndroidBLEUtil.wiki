@@ -73,3 +73,14 @@ Finally, it exits the Peripheral function.
     bleServerConnection.quit();
 
 This will finish both the Peripheral and Advertising functions.
+
+This time, I used BLEServerCallback to configure Peripheral functions, but there are other ways to configure Peripheral functions besides BLEServerCallback.
+
+One is the BaseMockCallback class.
+This class implements the basic operation of Peripheral functions, and automatically processes requests from Central based on the service structure set in the constructor.
+
+The other is the AssetCallback class.
+AssetCallback works almost the same way as BaseMockCallback, but
+AssetCallback builds the service structure from the JSON format file in the application's assets.
+
+It is recommended to use each class separately to build Peripheral functions as needed.
