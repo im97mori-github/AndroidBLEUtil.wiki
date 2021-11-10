@@ -53,6 +53,8 @@ Most of the purpose of using BLE function in Android would be Central function. 
 
 By using BLEServerConnection, it is possible to return specific data or specific error at specific timing.
 
+[How to use BLEServerConnection](https://github.com/im97mori-github/AndroidBLEUtil/wiki/BLEServerConnection)
+
 # <a name="Service-Profile-specific-features" />Service / Profile specific features
 AndroidBLEUtil comes with pre-defined classes for several Services and Profiles.
 
