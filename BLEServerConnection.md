@@ -84,3 +84,6 @@ AssetCallback works almost the same way as BaseMockCallback, but
 AssetCallback builds the service structure from the JSON format file in the application's assets.
 
 It is recommended to use each class separately to build Peripheral functions as needed.
+
+
+[Sample Application](https://github.com/im97mori-github/AndroidPeripheralUtils)
